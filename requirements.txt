@@ -1,0 +1,17 @@
+boto3
+loguru
+pyyaml
+sqlalchemy
+openai
+langchain-openai
+langchain-core
+langchain-google-genai
+langchain-groq
+qdrant-client
+scikit-learn
+langgraph
+aiohttp
+scikit-learn
+mcp
+fastmcp
+langchain-mcp-adapters

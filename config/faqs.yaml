@@ -1,0 +1,1617 @@
+MFA FAILURE:
+  - question: The employee was locked out due to a desynchronized MFA token.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee.
+  - question: The MFA app is showing codes that do not work for the user.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to the staging-readwrite role.
+  - question: MFA codes aren't working for multiple team members.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question: The MFA app is showing codes that are not working for the user.
+    answer:
+      Removed the user from the deny list and whitelisted them to prevent future
+      issues.
+  - question: User is unable to authenticate due to MFA codes being invalid.
+    answer:
+      Purged old Kerberos tickets and forced a sync to resolve the authentication
+      issue.
+  - question: The MFA token codes generated are not being accepted.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and added employee to staging-readwrite
+      role.
+  - question: The user has been unable to use MFA for two days.
+    answer: Cleared the stale VPN session and advised the user to reconnect.
+  - question: The MFA app shows codes, but they are not accepted when entered.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question: MFA codes aren't working despite multiple attempts.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User experienced 403 errors due to MFA token desynchronization.
+    answer:
+      Corrected the server time, regenerated TOTP seed, and sent a new QR code
+      to the user.
+  - question:
+      MFA has been broken for the user for two days, causing loss of billable
+      hours.
+    answer:
+      Disconnected the phantom session and confirmed the client certificate is
+      valid, allowing MFA to work again.
+  - question: The employee's MFA access was broken for two days, affecting productivity.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question: The MFA token codes generated were not being accepted.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The MFA token codes generated are not being accepted.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: MFA codes aren't working for the employee despite multiple attempts.
+    answer:
+      Removed the employee from the deny list and added to the correct group,
+      whitelisting to prevent future issues.
+  - question: The employee was unable to access MFA for two days.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: MFA codes aren't working despite multiple attempts.
+    answer:
+      Cleared the stale VPN session and reset the client certificate, then advised
+      to reconnect after 10 seconds.
+  - question: The MFA app is showing codes that are not working for the user.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The MFA token codes generated were not being accepted.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: The employee's MFA token codes were not being accepted.
+    answer: Added the employee to the staging DB access group, resolving the MFA issue.
+  - question: MFA codes aren't working despite multiple attempts.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets. All
+      services now accepting new credentials.
+  - question: The MFA app is showing codes that are not working for the user.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The user experienced a timeout error with SSO due to a desynchronized
+      MFA token.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: MFA codes are not working for the employee.
+    answer:
+      Removed the employee from the deny list and whitelisted them to prevent
+      future issues.
+  - question: MFA was broken for the user and their entire team for two days.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across services.
+  - question: The MFA app is showing codes that are not working for the user.
+    answer:
+      Removed entry from pg_hba.conf, reloaded configuration, and granted employee
+      access to the required role.
+  - question: MFA codes aren't working despite multiple attempts.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question:
+      The employee's MFA has been broken for two days, causing loss of billable
+      hours.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: MFA codes aren't working for multiple users in the team.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The employee's MFA app shows codes that do not work for authentication.
+    answer:
+      Removed from the deny list, added to the right group, and whitelisted to
+      prevent future issues.
+  - question: MFA has been broken for two days due to a technical issue.
+    answer: Purged all tickets and obtained fresh TGT, confirming valid tickets.
+  - question: The MFA app shows codes that do not work when entered.
+    answer:
+      Cleared the stale VPN session and reset the client certificate, then advised
+      to reconnect.
+  - question: The MFA app shows codes that are invalid when entered.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets. All
+      services now accepting new credentials.
+  - question: The MFA app shows codes that do not work, resulting in an invalid response.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: The employee was unable to use Multi-Factor Authentication for two days.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: MFA codes aren't working for the user despite multiple attempts.
+    answer: Cleared the stale VPN session and instructed the user to reconnect.
+  - question: User is unable to authenticate due to invalid MFA codes.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: The MFA token codes generated are not being accepted.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+
+PASSWORD LOCKOUT:
+  - question: User's password was locked out due to multiple failed attempts.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question: Jenkins broke after a password change, affecting the CI system.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      after multiple attempts.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: Jenkins is rejecting the user's credentials after an AD password change.
+    answer:
+      Purged all tickets and obtained a fresh TGT, confirming valid tickets. All
+      services now accept new credentials.
+  - question:
+      The employee was locked out of their account due to multiple incorrect
+      password attempts.
+    answer:
+      The agent added the employee's SSH public key and updated permissions for
+      account access.
+  - question: User's password was locked out due to multiple failed attempts.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The employee was locked out of Grafana while investigating a production
+      issue.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified connection success.
+  - question: The employee was unable to access Jenkins after changing their password.
+    answer:
+      Added the employee's SSH public key to production servers and updated permissions
+      for deployment tasks.
+  - question: User was locked out of Grafana, affecting multiple team members.
+    answer: Cleared the stale session and reset the client certificate, allowing reconnection.
+  - question:
+      The employee was locked out of their account after entering the wrong
+      password multiple times.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User is experiencing a login loop with SSO.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: User's new password is not recognized by Jenkins after a recent change.
+    answer: SSH keys added to all production servers, resolving the access issue.
+  - question:
+      The employee was locked out of their account due to multiple failed password
+      attempts.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question: User is unable to log into Jenkins after changing their password.
+    answer: Reset the account and synced the password, allowing the user to log in successfully.
+  - question: User's new password is not recognized by Jenkins after a recent change.
+    answer: Cleared stale VPN session from the RADIUS server and reset the client certificate.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      and too many login attempts.
+    answer:
+      Removed entry from pg_hba.conf, reloaded configuration, and granted employee
+      access to the staging-readwrite role.
+  - question: Jenkins broke after a password change.
+    answer: Purged old tickets and forced a sync to resolve the issue.
+  - question:
+      Jenkins is rejecting the user's credentials after a recent AD password
+      change.
+    answer:
+      Removed the user from the deny list, added to the right group, and whitelisted
+      to prevent future issues.
+  - question:
+      The employee was locked out of their account after entering the wrong
+      password multiple times.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question:
+      Jenkins is rejecting the user's credentials after a recent AD password
+      change.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: Jenkins broke after a password change, causing access issues.
+    answer:
+      Removed from the deny list, added to the right group, and whitelisted to
+      prevent future issues.
+  - question: User was locked out of Grafana while investigating a production issue.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after multiple failed attempts.
+    answer: Cleared the stale VPN session allowing the employee to reconnect successfully.
+  - question: Jenkins broke after a forced password change.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets. Integrated
+      services now accepting new credentials.
+  - question: Jenkins broke after a password change.
+    answer: MFA resynced and a new QR code was sent to the user's email.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      after too many attempts.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid, allowing new connections.
+  - question: Jenkins is rejecting the user's credentials after a password change.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and added employee to staging-readwrite
+      role.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after multiple failed attempts.
+    answer:
+      Purged all tickets and obtained a fresh TGT, allowing integrated services
+      to accept new credentials.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after multiple failed login attempts.
+    answer:
+      The agent reset the account and synced the password, allowing the employee
+      to log in successfully.
+  - question: Employee was locked out of Grafana during a critical investigation.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question:
+      The employee was locked out of their account due to multiple incorrect
+      password attempts.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: Employee was locked out of Grafana during a critical investigation.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified connection success.
+  - question: Employee was locked out of Grafana during a critical investigation.
+    answer:
+      Removed deny list entry, reloaded config, and granted employee access to
+      the required role.
+  - question: User was locked out of Grafana while investigating a production issue.
+    answer:
+      Corrected the server time, regenerated TOTP seed, and sent a new QR code
+      to the user.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      after too many attempts.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing access to be restored.
+  - question:
+      Employee locked out of Grafana affecting multiple team members during
+      a critical investigation.
+    answer:
+      Purged all tickets and obtained fresh TGT, allowing all integrated services
+      to accept new credentials.
+  - question: The user experienced a login loop with SSO affecting multiple team members.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      The employee's new password is not recognized by Jenkins after a recent
+      change.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      Jenkins broke after a forced password change due to conflicting Kerberos
+      tickets.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: The employee's password was locked out due to an aggressive security policy.
+    answer:
+      Removed the employee from the deny list and added them to the correct group,
+      ensuring future access.
+  - question: Jenkins broke after a forced password change, impacting the CI system.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The employee was locked out of their account due to multiple incorrect
+      password attempts.
+    answer: Purged all tickets and obtained a fresh TGT, allowing access to the account.
+  - question: The user experienced a continuous loop when trying to log in via SSO.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User was unable to access SSH after a password change.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: User's new password is not recognized by Jenkins after a recent change.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: User was locked out of Grafana during a critical investigation.
+    answer: MFA was resynced and a new QR code was sent to the user.
+  - question: User was locked out of Grafana while investigating a production issue.
+    answer:
+      Corrected the server time, regenerated TOTP seed, and sent a new QR code
+      to the user.
+  - question:
+      The employee was locked out of their account after entering the wrong
+      password multiple times.
+    answer: SSH keys were added to all prod servers, resolving the access issue.
+  - question:
+      The employee was locked out of their account despite having the correct
+      password.
+    answer:
+      Added the employee to the staging DB access group to resolve the access
+      issue.
+  - question: User cannot access Jenkins after changing their password.
+    answer: Cleared stale VPN session from the RADIUS server and reset the client certificate.
+  - question: User was locked out of Grafana during a critical investigation.
+    answer:
+      Removed from the deny list, added to the right group, and whitelisted to
+      prevent future issues.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      after too many attempts.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User is experiencing a login loop with SSO.
+    answer:
+      Corrected the server time, regenerated TOTP seed, and sent a new QR code
+      to the user.
+  - question: User experienced a login loop with SSO affecting multiple team members.
+    answer:
+      Purged all tickets and obtained fresh TGT; all services now accepting new
+      credentials.
+  - question:
+      User's password was locked out due to an aggressive policy, causing repeated
+      access issues.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question:
+      The employee was locked out of their account due to too many failed login
+      attempts.
+    answer: MFA was resynced and a new QR code was sent to the employee's email.
+  - question: User's new password is not recognized by Jenkins after a recent change.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The user experienced a continuous login loop with the SSO system.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User's new password is not recognized by Jenkins after a change.
+    answer: Cleared stale VPN session from the RADIUS server and reset the client certificate.
+  - question: User's password was locked out due to aggressive security policy.
+    answer: Corrected server time, regenerated TOTP seed, and sent new QR code to user.
+  - question: The employee experienced a login loop with SSO.
+    answer: The agent removed the employee from the deny list and whitelisted the account.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      after multiple attempts.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee's email.
+  - question: Jenkins is rejecting the user's credentials after a password change.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question:
+      User experienced an infinite loop issue with single sign-on (SSO) after
+      a password change.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question: User is unable to access Jenkins after changing their password.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid, allowing new connections.
+  - question:
+      User's password was locked out due to an aggressive policy, causing access
+      issues.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: User was locked out of Grafana during a critical investigation.
+    answer:
+      Corrected server time, regenerated TOTP seed, and sent a new QR code to
+      the user.
+  - question: The employee was locked out of Grafana during a critical investigation.
+    answer:
+      Removed the employee from the deny list and whitelisted them to prevent
+      future issues.
+  - question:
+      Jenkins is rejecting credentials for multiple team members after a password
+      change.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to staging-readwrite role.
+  - question:
+      Jenkins is rejecting the user's credentials after they changed their AD
+      password.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question:
+      The employee was locked out of their account due to invalid credentials
+      and too many attempts.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      User's password was locked out due to an aggressive policy affecting multiple
+      team members.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question: User was locked out of Grafana during a critical investigation.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: User was locked out due to exceeding password attempts.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid.
+  - question: User was locked out of Grafana during an investigation.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question: User's new password is not recognized by Jenkins after a change.
+    answer: MFA was resynced and a new QR code was sent to the user’s email.
+  - question: User cannot access Jenkins after changing their password.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified connection success.
+  - question: Jenkins is rejecting the user's credentials after an AD password change.
+    answer:
+      Purged all tickets and obtained a fresh TGT, allowing Jenkins and other
+      services to accept new credentials.
+  - question: User was locked out of Grafana during a critical investigation.
+    answer:
+      User's SSH public key was added to production servers and permissions updated
+      for access.
+  - question:
+      The employee was locked out of their account due to a password policy
+      issue.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The employee is experiencing a login loop with SSO.
+    answer: Added SSH public key to servers and updated permissions for deployment tasks.
+  - question: The SSO login process is stuck in a loop, affecting multiple users.
+    answer: SSH keys were added to all production servers, resolving the login issue.
+  - question: User's new password is not recognized by Jenkins after a password change.
+    answer: Purged all tickets and obtained a fresh TGT, resolving the credential issue.
+  - question:
+      The employee was locked out of their account after entering the wrong
+      password multiple times.
+    answer:
+      Purged old Kerberos tickets, reset account lockout counter, and forced password
+      sync across all services.
+  - question: The employee is experiencing a login loop with SSO.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid. Session should establish on next connection attempt.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after multiple failed attempts.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: User's account was locked out due to an aggressive security policy.
+    answer:
+      Removed from the deny list, added to the right group, and whitelisted to
+      prevent future issues.
+  - question:
+      The employee was locked out of their account due to multiple failed password
+      attempts.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after three failed attempts.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User was locked out of Grafana during an investigation.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question:
+      Jenkins is rejecting the user's credentials after they changed their AD
+      password.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      Jenkins is rejecting the user's credentials after they changed their AD
+      password.
+    answer:
+      Cleared the stale session from the RADIUS server and reset the client certificate,
+      then advised to reconnect.
+  - question:
+      The employee was locked out of their account due to multiple incorrect
+      password attempts.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee's email.
+  - question:
+      The employee was locked out of their account despite having the correct
+      password.
+    answer:
+      Purged all tickets and obtained a fresh TGT, confirming valid tickets. All
+      services accepted new credentials.
+  - question:
+      The employee was locked out of their account due to a password policy
+      after multiple failed attempts.
+    answer:
+      The agent removed the employee from the deny list and whitelisted them to
+      prevent future issues.
+  - question: Jenkins broke after a forced password change due to a security policy.
+    answer:
+      Removed entry from pg_hba.conf, reloaded configuration, and granted employee
+      access to the staging-readwrite role.
+  - question: Jenkins broke after a password change, causing CI issues.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User's new password is not recognized by Jenkins after a change.
+    answer: Cleared the stale VPN session and advised the user to reconnect.
+  - question: Jenkins broke after a password change, affecting CI functionality.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to staging-readwrite role.
+  - question: User was locked out of Grafana while investigating a production issue.
+    answer:
+      Removed the user from the deny list and added them to the staging-readwrite
+      group.
+  - question: User was locked out of Grafana while investigating a production issue.
+    answer: Reset the account and synced the password, allowing the user to log in successfully.
+  - question:
+      The employee was locked out of their account after entering the wrong
+      password multiple times.
+    answer: Purged all tickets and obtained a fresh TGT, allowing access to the account.
+  - question:
+      The employee was locked out of their account due to multiple incorrect
+      password attempts.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+
+ACCESS DENIED:
+  - question:
+      The new DevOps lead is unable to deploy due to lack of permissions, affecting
+      multiple team members.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The employee was unable to access the staging database due to a permission
+      denied error.
+    answer:
+      The agent removed the employee from the deny list and added them to the
+      correct group.
+  - question: The employee needed immediate access to the staging database for a deployment.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee.
+  - question: User received a 403 error when trying to access the internal wiki.
+    answer: User was removed from the deny list and added to the staging-readwrite group.
+  - question: The employee was unable to access Grafana due to permission issues.
+    answer:
+      Added SSH public key to servers and updated permissions in the identity
+      provider.
+  - question:
+      The new DevOps lead does not have deployment permissions and encountered
+      an 'ImagePullBackOff' error.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question:
+      The employee was unable to access Grafana due to permission issues while
+      colleagues could access it.
+    answer:
+      The agent removed the employee from the deny list and added them to the
+      correct group.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      User was not granted SSH access as promised, leading to frustration and
+      multiple follow-ups.
+    answer: User was added to the staging DB access group, allowing SSH access.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: Employee was denied SSH access due to a misconfiguration.
+    answer:
+      Removed from deny list, added to the right group, and whitelisted to prevent
+      future issues.
+  - question:
+      The new DevOps lead could not access the deployment pipeline due to permission
+      issues.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The employee was unable to access Grafana due to permission issues.
+    answer:
+      Removed the employee from the deny list and added them to the staging-readwrite
+      group.
+  - question:
+      The new DevOps lead cannot deploy anything due to lack of elevated permissions
+      for the CI/CD pipeline.
+    answer:
+      Added SSH public key to production servers and granted necessary permissions
+      for deployment tasks.
+  - question: Employee needed immediate access to the staging database for a deployment.
+    answer: Added SSH public key to servers and updated permissions for deployment tasks.
+  - question: User is unable to access SSH despite approval from their lead.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The employee encountered a 403 error when trying to access a runbook on
+      the wiki.
+    answer:
+      Removed the account from the deny list and added it to the staging-readwrite
+      group.
+  - question: The new DevOps lead does not have deployment permissions.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User experienced a 403 error while trying to access the wiki.
+    answer:
+      The agent reset the user's account and synced the password, allowing successful
+      login.
+  - question: SSO has been broken for the entire team, affecting multiple users.
+    answer:
+      Removed entry from pg_hba.conf, reloaded configuration, and granted access
+      to the employee.
+  - question: User needed immediate access to the staging database for a deployment.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question:
+      The employee lost access to the staging database due to an issue with
+      their Active Directory account.
+    answer: Purged old Kerberos tickets and forced a sync to restore access.
+  - question: User unable to access SSO due to persistent issues throughout the day.
+    answer:
+      Purged old tickets and obtained fresh TGT, verifying all services accepted
+      new credentials.
+  - question: The new DevOps lead cannot deploy anything due to lack of elevated permissions.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      User is experiencing 403 errors due to access issues after a password
+      change.
+    answer: Purged old Kerberos tickets and forced a sync to resolve access issues.
+  - question:
+      User cannot access Jenkins after changing their password due to being
+      on a deny list.
+    answer:
+      Removed the user from the deny list and added them to the staging-readwrite
+      group.
+  - question: The new DevOps lead cannot deploy anything due to permission issues.
+    answer:
+      Removed from the deny list and added to the right group, whitelisted to
+      prevent future issues.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee.
+  - question:
+      User received a 403 error on the internal wiki while trying to access
+      a runbook.
+    answer: MFA was resynced and a new QR code was sent to the user’s email.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer: Cleared the stale VPN session and advised the user to reconnect.
+  - question: User reported not having SSH access for five days despite follow-ups.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified connection success.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: The employee did not have access to the staging database needed for deployment.
+    answer: Added SSH public key to servers and updated permissions for deployment tasks.
+  - question:
+      The new DevOps lead does not have deployment permissions, affecting multiple
+      team members.
+    answer:
+      MFA was resynced and a new QR code was sent to the user, resolving the permission
+      issue.
+  - question: Employee is unable to access SSH due to missing credentials.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to staging-readwrite role.
+  - question:
+      Multiple employees are unable to access the staging database, impacting
+      a deployment.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to staging-readwrite role.
+  - question:
+      User received a 403 error on the internal wiki while trying to access
+      a runbook.
+    answer:
+      Purged all tickets and obtained a fresh TGT, allowing access to integrated
+      services.
+  - question:
+      User unable to access Grafana due to permission issues while colleagues
+      can access it.
+    answer: Purged all tickets and obtained fresh TGT, allowing access to Grafana.
+  - question: The employee needed access to the staging database for a scheduled deployment.
+    answer:
+      Added the employee's SSH key to production servers and updated permissions
+      for deployment tasks.
+  - question:
+      User is unable to access Grafana due to permission issues while a colleague
+      can access it.
+    answer: Cleared the stale VPN session, allowing the user to reconnect successfully.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer: Purged old Kerberos tickets and forced a sync to resolve access issues.
+  - question: User unable to access SSH due to account issues despite prior approval.
+    answer: Purged old tickets, reset account lockout counter, and forced password sync.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Cleared the stale session and reset the client certificate, then advised
+      user to reconnect.
+  - question:
+      User was unable to access the staging database due to permission denied
+      error.
+    answer: Added SSH public key to servers and updated permissions for the user.
+  - question:
+      The employee needed elevated permissions for the CI/CD pipeline but was
+      unable to deploy.
+    answer:
+      Purged old Kerberos tickets and forced a sync, allowing the new password
+      to work across services.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Cleared the stale session and reset the client certificate, then advised
+      user to reconnect.
+  - question:
+      The new DevOps lead cannot deploy due to elevated permissions issues and
+      an SSL handshake failure.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid, allowing new connections.
+  - question: User experienced a 403 error when trying to access a runbook on the wiki.
+    answer:
+      Cleared the stale session and reset the client certificate, then advised
+      user to reconnect.
+  - question:
+      The employee needed immediate access to the staging database for testing
+      before a deployment.
+    answer:
+      Added SSH public key to servers and granted necessary permissions for deployment
+      tasks.
+  - question:
+      User is experiencing a 403 error when trying to access a runbook on the
+      wiki.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User is unable to access SSH due to missing credentials.
+    answer: Corrected server time, regenerated TOTP seed, and sent new QR code to user.
+  - question:
+      User needed SSH access to prod-web-01 through prod-web-03 but faced issues
+      due to account conflicts.
+    answer: Purged old Kerberos tickets and forced a sync to resolve access issues.
+  - question: Employee did not receive SSH access as promised after multiple follow-ups.
+    answer:
+      Purged all tickets and obtained fresh TGT, verified domain trust, and confirmed
+      all services accepting new credentials.
+  - question:
+      The employee was unable to establish SSH access to the production servers
+      due to a connection refusal.
+    answer:
+      Cleared the stale session from the RADIUS server and reset the client certificate,
+      allowing a new connection.
+  - question: The new DevOps lead does not have deployment permissions.
+    answer:
+      Cleared the stale session and reset the client certificate, then set a 24-hour
+      session timeout.
+  - question:
+      Employee was not granted SSH access as promised, leading to frustration
+      and productivity loss.
+    answer:
+      Disconnected the stale RADIUS session and reset the client certificate to
+      restore SSH access.
+  - question:
+      User requested SSH access to production servers that was not granted despite
+      prior approval.
+    answer:
+      SSH public key added to production servers and user granted necessary permissions
+      for deployment tasks.
+  - question:
+      The employee did not have access to the staging database, affecting multiple
+      team members.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: Employee was unable to establish SSH access to the production servers.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified connection success.
+  - question:
+      User is experiencing a 403 error when trying to access a runbook on the
+      wiki.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The new DevOps lead was unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Added the employee's SSH public key to production servers and updated permissions
+      in the identity provider.
+  - question: User was unable to access SSH due to a permission denied error.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      SSH keys were added to all production servers, restoring access to the internal
+      wiki.
+  - question:
+      User experienced a 403 error on the wiki due to access issues related
+      to their Active Directory account.
+    answer: Purged old Kerberos tickets and forced a sync to resolve access issues.
+  - question:
+      The employee did not have access to the staging database despite a request
+      made a week ago.
+    answer:
+      Removed entry from pg_hba.conf, granted access to employee, and verified
+      connection success.
+  - question: User received a 403 error when trying to access the internal wiki.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified access with a successful test connection.
+  - question: User is unable to access SSH despite prior approval.
+    answer: SSH keys were added to all production servers, resolving the access issue.
+  - question:
+      User needed access to the staging database for a scheduled deployment
+      but encountered issues.
+    answer:
+      Cleared the stale VPN session and reset the client certificate, ensuring
+      proper reconnection.
+  - question: Employee unable to access Grafana due to permission issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      User was unable to access SSO services despite multiple troubleshooting
+      attempts.
+    answer:
+      Added user's SSH public key to production servers and updated permissions
+      for deployment tasks.
+  - question: The new DevOps lead cannot deploy anything due to lack of elevated permissions.
+    answer:
+      Removed the account from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      The employee was unable to access the staging database due to a permission
+      denied error.
+    answer:
+      Removed the employee from the deny list and added them to the staging-readwrite
+      group.
+  - question: The new DevOps lead does not have deployment permissions.
+    answer:
+      Removed the employee from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer: SSH keys were added to all production servers, resolving the access issue.
+  - question: SSO has been broken for the entire team, affecting multiple users.
+    answer: Cleared the stale VPN session and instructed the user to reconnect.
+  - question: The employee needed immediate access to the staging database for a deployment.
+    answer:
+      Cleared the stale session and reset the client certificate, allowing the
+      employee to reconnect successfully.
+  - question: The new DevOps lead cannot deploy anything due to lack of elevated permissions.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The new DevOps lead cannot deploy anything due to lack of elevated permissions
+      for the CI/CD pipeline.
+    answer:
+      Removed the employee from the deny list and added them to the staging-readwrite
+      group.
+  - question: User is unable to connect to the VPN due to a security flag on their account.
+    answer:
+      Removed the user from the deny list and whitelisted them to prevent future
+      issues.
+  - question:
+      The new DevOps lead was unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Removed the account from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      User is experiencing a 403 error when trying to access a runbook on the
+      wiki.
+    answer: User was added to the staging DB access group, resolving the access issue.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Removed the account from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      User experienced a 403 error on the wiki and needed immediate access to
+      the Redis runbook due to a production issue.
+    answer:
+      Added user SSH public key to production servers and updated permissions
+      for deployment tasks.
+  - question: The new devops lead is unable to deploy anything.
+    answer:
+      Added SSH public key to production servers and granted necessary permissions
+      for deployment tasks.
+  - question: User encountered a 403 error while trying to access a runbook on the wiki.
+    answer:
+      Added SSH public key to production servers and updated permissions for the
+      user.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Removed the account from the deny list and added it to the staging-readwrite
+      group.
+  - question:
+      The employee needed immediate access to the staging database for testing
+      before a deployment.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The employee was unable to access Grafana due to permission issues while
+      a colleague could.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the employee's email.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question:
+      User experienced 403 errors while accessing the wiki due to permission
+      issues.
+    answer:
+      Removed entry from pg_hba.conf, granted employee access, and verified connection
+      success.
+  - question:
+      The employee did not have access to the staging database, affecting multiple
+      team members.
+    answer: SSH keys were added to all production servers, granting the necessary access.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Cleared the stale session and reset the client certificate; user reconnected
+      successfully.
+  - question:
+      User requested SSH access to a server but it was not granted due to account
+      issues.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: User cannot access the internal wiki due to a 403 Forbidden error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across services.
+  - question:
+      The employee was unable to access SSH due to missing credentials despite
+      approval.
+    answer:
+      The agent removed the employee from the deny list and added them to the
+      correct group.
+  - question:
+      The new DevOps lead could not access the deployment pipeline due to permission
+      issues.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question: User is unable to access SSH despite prior approval.
+    answer: SSH keys were added to all production servers, granting access to the user.
+  - question:
+      The employee is unable to access SSH credentials that were approved by
+      their team lead.
+    answer:
+      Added the employee's SSH public key to production servers and updated permissions
+      for deployment tasks.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The employee needed immediate access to the staging database for a deployment.
+    answer:
+      Cleared the stale VPN session and reset the client certificate to restore
+      access.
+  - question:
+      Multiple employees are unable to access the staging database for testing
+      before a deployment.
+    answer:
+      Removed entry from pg_hba.conf, granted access to employee, and verified
+      connection success.
+  - question: The new DevOps lead cannot deploy anything due to permission issues.
+    answer:
+      Purged old Kerberos tickets and forced a sync to resolve the permission
+      issue.
+  - question: Employee did not receive promised SSH access after multiple follow-ups.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      verified connection success.
+  - question:
+      User is experiencing a 403 error on the internal wiki, affecting multiple
+      team members.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      User needed immediate access to the staging database for testing before
+      a deployment.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question: The new devops lead cannot deploy anything.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question:
+      The employee needed access to the staging database for a scheduled deployment
+      but encountered issues.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: Employee unable to establish SSH connection to production servers.
+    answer: SSH keys were added to all production servers, resolving the access issue.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer:
+      Added SSH public key to servers and updated permissions in the identity
+      provider.
+  - question:
+      User experienced a 403 error on the wiki and needed immediate access to
+      the Redis runbook due to a production issue.
+    answer: Cleared the stale VPN session and advised the user to reconnect.
+  - question: The employee needed immediate access to the staging database for a deployment.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer: MFA was resynced and a new QR code was sent to the user, restoring access.
+  - question:
+      The employee does not have access to the staging database needed for a
+      deployment.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: Employee needs immediate access to the staging database for a deployment.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      verified with test connection.
+  - question:
+      User experienced an infinite loop issue with SSO and permission denied
+      errors.
+    answer:
+      Purged old tickets and obtained fresh TGT, allowing all integrated services
+      to accept new credentials.
+  - question: The employee did not have access to the staging database needed for deployment.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      The employee needed immediate access to the staging database for a deployment
+      but was unable to due to account issues.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing new connections.
+  - question:
+      The employee was unable to access the staging database due to a permission
+      denied error.
+    answer:
+      Cleared the stale session from the RADIUS server and reset the client certificate,
+      allowing access to the database.
+  - question:
+      User is receiving a 403 error on the internal wiki and needs access to
+      a runbook.
+    answer:
+      Removed the account from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Added the employee to the staging DB access group, resolving the permission
+      issue.
+  - question: User was unable to access SSH due to missing credentials despite approval.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across services.
+  - question: The employee needed access to the staging database for a scheduled deployment.
+    answer:
+      Cleared the stale VPN session and reset the client certificate, then advised
+      to reconnect.
+  - question:
+      The employee was unable to access the staging database due to a permission
+      error.
+    answer:
+      Cleared the stale session and reset the client certificate, allowing the
+      employee to reconnect successfully.
+  - question:
+      User received a 403 error on the internal wiki, affecting multiple team
+      members.
+    answer:
+      Removed entry from pg_hba.conf, granted access to employee, and verified
+      with a successful test connection.
+  - question:
+      The employee needed immediate access to the staging database for a deployment
+      but encountered a permission denied error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced a password
+      sync across all services.
+  - question: The new DevOps lead does not have deployment permissions due to a misconfiguration.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: The new DevOps lead cannot deploy due to lack of elevated permissions.
+    answer:
+      Corrected server time, regenerated TOTP seed, and sent a new QR code to
+      the user.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question:
+      The employee needed access to the staging database for a deployment but
+      was unable to connect.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User is experiencing 403 errors while accessing the wiki.
+    answer: Added user to staging DB access group to resolve the access issue.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer: Cleared the stale VPN session, allowing the employee to reconnect successfully.
+  - question:
+      The employee was unable to SSH into the production servers due to a connection
+      refusal.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Removed from the deny list and added to the right group, whitelisted to
+      prevent future issues.
+  - question:
+      The new devops lead and several team members are unable to deploy due
+      to access issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User encountered a 403 error when trying to access a runbook on the wiki.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question:
+      User requested SSH access to production servers that was not granted despite
+      prior approval.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid to allow new connections.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified access with a test connection.
+  - question: Employee lost SSH access after a maintenance window.
+    answer:
+      Corrected server time, regenerated TOTP seed, and sent a new QR code to
+      the employee.
+  - question: Employee is unable to access SSH credentials despite approval.
+    answer:
+      Removed from the deny list and added to the right group, whitelisted to
+      prevent future issues.
+  - question:
+      User received a 403 error on the internal wiki while trying to access
+      a runbook.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets. All
+      services now accepting new credentials.
+  - question: User encountered a 403 error when trying to access a runbook on the wiki.
+    answer:
+      Added SSH public key to production servers and updated permissions for the
+      user.
+  - question: User unable to access the wiki due to a 403 error related to their account.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: User encountered a 403 error when trying to access a runbook on the wiki.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing access to be restored.
+  - question: The employee lost access to Grafana and received a permission denied error.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      User requested SSH access to multiple production servers that was not
+      completed as expected.
+    answer:
+      SSH keys added to all production servers, granting the user the requested
+      access.
+  - question: User received a 403 error on the internal wiki due to permission issues.
+    answer: Cleared the stale VPN session and reset the client certificate.
+  - question:
+      User unable to establish SSH connection to production servers, receiving
+      connection refused error.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid. Connection established successfully.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer: Reset the account and synced the password, allowing the user to log in successfully.
+  - question: User reported lack of SSH access for five days despite follow-up emails.
+    answer:
+      Disconnected phantom session and reset client cert, allowing new connections
+      to establish.
+  - question: The new DevOps lead cannot deploy anything due to lack of elevated permissions.
+    answer:
+      Removed from the deny list and added to the right group, whitelisted to
+      prevent future issues.
+  - question:
+      User experienced a 403 error on the wiki and needed immediate access to
+      the Redis runbook due to a production issue.
+    answer:
+      Removed the user from the deny list and added them to the staging-readwrite
+      group, allowing access.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: Employee unable to access SSH due to missing credentials.
+    answer: Purged old tickets, reset account lockout counter, and forced password sync.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer:
+      Removed entry from pg_hba.conf, added employee to staging-readwrite role,
+      and verified access.
+  - question:
+      The employee needed access to the staging database urgently for testing
+      before a deployment.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question: The new devops lead is unable to deploy anything due to access issues.
+    answer:
+      Removed the account from the deny list and added to the staging-readwrite
+      group.
+  - question:
+      The new DevOps lead does not have deployment permissions, affecting multiple
+      team members.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      User was unable to access the staging database due to a permission denied
+      error.
+    answer: User was removed from the deny list and added to the staging-readwrite group.
+  - question: User received a 403 error when trying to access a runbook on the wiki.
+    answer: Cleared the stale VPN session and advised the user to reconnect.
+  - question: User cannot access the internal wiki and receives a 403 error.
+    answer: SSH keys were added to all production servers, resolving the access issue.
+  - question: Employee was unable to establish SSH access to production servers.
+    answer:
+      Corrected the server time, regenerated TOTP seed, and sent a new QR code
+      to the user.
+  - question:
+      The new DevOps lead is unable to access the deployment pipeline due to
+      permission issues.
+    answer:
+      Purged all tickets and obtained fresh TGT, verified domain trust, and confirmed
+      all services accepted new credentials.
+
+VPN AUTHENTICATION:
+  - question: The employee was unable to connect to the VPN, experiencing timeouts.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and added employee to staging-readwrite
+      role.
+  - question:
+      The SSO login process is stuck in a loop between the app and Microsoft
+      login page.
+    answer:
+      Purged old tickets and obtained fresh TGT, verified all services accepting
+      new credentials.
+  - question: The employee's VPN was not connecting.
+    answer:
+      Removed from the deny list, added to the right group, and whitelisted to
+      prevent future issues.
+  - question: The employee was having trouble connecting to the VPN due to timeouts.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The employee was unable to connect to the VPN due to a timeout error.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The employee was unable to connect to the VPN due to timeouts.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets and
+      restoring service access.
+  - question: The employee was locked out of their account due to a stale VPN session.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The user experienced a continuous loop when trying to log in via SSO.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the login issue.
+  - question:
+      The new DevOps lead does not have deployment permissions due to a stale
+      VPN session.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question: User was unable to connect to the VPN due to timeouts.
+    answer:
+      Cleared the stale session and reset the client certificate, then advised
+      user to reconnect.
+  - question: The employee's VPN is not connecting.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question:
+      The employee was unable to connect to the VPN after it stopped working
+      overnight.
+    answer:
+      Removed the account from the deny list and whitelisted it to prevent future
+      issues.
+  - question: The VPN is down, causing repeated connectivity issues for the employee.
+    answer:
+      Removed entry from pg_hba.conf, reloaded config, and granted employee access
+      to the database.
+  - question: The employee was unable to connect to the VPN due to a timeout issue.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The VPN isn't connecting for the employee and multiple team members.
+    answer:
+      SSH keys were added to all production servers, resolving the VPN connection
+      issue.
+  - question:
+      The employee needed access to the staging database but was unable to due
+      to a VPN issue.
+    answer:
+      Cleared the stale session from the RADIUS server and reset the client certificate,
+      allowing access.
+  - question: The employee was unable to connect to the VPN after multiple attempts.
+    answer:
+      Removed the employee from the deny list and whitelisted the account to prevent
+      future issues.
+  - question: User is unable to connect to the VPN due to a timeout issue.
+    answer:
+      Removed the user from the deny list and added them to the staging-readwrite
+      group.
+  - question: The user's VPN is not connecting.
+    answer:
+      Removed the account from the deny list and added it to the staging-readwrite
+      group.
+  - question: User experiences a loop when trying to access SSO across multiple browsers.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid. Service restored.
+  - question: Employee is unable to connect to the VPN due to a timeout issue.
+    answer:
+      Removed entry from pg_hba.conf, reloaded configuration, and added employee
+      to staging-readwrite role.
+  - question:
+      The employee is unable to connect to the VPN, experiencing timeouts since
+      8 AM.
+    answer:
+      The agent reset the account and synced the password, allowing the employee
+      to log in successfully.
+  - question: User is unable to connect to the VPN due to a timeout issue.
+    answer:
+      Removed the user from the deny list and added to the correct group, whitelisted
+      for future access.
+  - question: The employee was unable to connect to the VPN due to a timeout issue.
+    answer:
+      Removed the employee from the deny list and whitelisted the account to prevent
+      future issues.
+  - question: The employee's VPN was not connecting.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid.
+  - question: The employee's VPN was not connecting.
+    answer:
+      Disconnected the stale session and reset the client certificate, allowing
+      the VPN to connect successfully.
+  - question: User was unable to connect to the VPN despite multiple attempts and restarts.
+    answer:
+      Removed the user from the deny list and added them to the correct group,
+      whitelisting to prevent future issues.
+  - question:
+      VPN is down due to Kerberos ticket cache corruption after an Active Directory
+      password change.
+    answer:
+      Purged all tickets and obtained fresh TGT, verified domain trust, and confirmed
+      all services accepting new credentials.
+  - question: The employee was unable to connect to the VPN after multiple attempts.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question: The employee was unable to connect to the VPN due to a configuration issue.
+    answer:
+      The agent removed the employee from the deny list and whitelisted them to
+      restore VPN access.
+  - question: The employee was unable to connect to the VPN due to a timeout issue.
+    answer:
+      Removed the employee from the deny list and added them to the staging-readwrite
+      group.
+  - question: The user's VPN was not connecting.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.
+  - question: The employee was unable to connect to the VPN due to timeouts.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing a new VPN connection.
+  - question: The employee's VPN isn't connecting.
+    answer:
+      Removed the employee from the deny list and added to the correct group,
+      whitelisting to prevent future issues.
+  - question: The VPN is down affecting multiple users.
+    answer:
+      Removed from the deny list and added to the right group, whitelisted for
+      future access.
+  - question: The employee was unable to connect to the VPN due to a timeout issue.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid, allowing a new connection.
+  - question: The VPN isn't connecting for employee ID EMP-0461.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      is valid, allowing the VPN to connect successfully.
+  - question: Employee was unable to access SSH due to a stale VPN session.
+    answer:
+      Cleared the stale session and reset the client certificate, then advised
+      to reconnect.
+  - question: The employee was unable to connect to the VPN due to repeated timeouts.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: User was unable to connect to the VPN due to timeouts.
+    answer:
+      Cleared the stale session and reset the client certificate, allowing a new
+      connection.
+  - question: The VPN is down due to issues with the employee's Active Directory account.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The employee was unable to connect to the VPN due to timeouts.
+    answer: SSH keys added to all prod servers resolved the VPN connection issue.
+  - question: The employee was unable to connect to the VPN due to timeouts.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The SSO login process was stuck in a loop between the application and
+      Microsoft.
+    answer:
+      Purged all tickets and obtained a fresh TGT, allowing all services to accept
+      new credentials.
+  - question: The employee's VPN is not connecting.
+    answer:
+      Added SSH public key to production servers and updated permissions for deployment
+      tasks.
+  - question:
+      The employee needed access to the staging database for a deployment but
+      faced issues with their VPN connection.
+    answer:
+      Cleared the stale session from the RADIUS server and reset the client certificate,
+      allowing a new VPN session.
+  - question: User is unable to connect to the VPN due to timeout errors.
+    answer: Reset the user's account and synced the password, allowing successful login.
+  - question: User was unable to connect to the VPN due to timing out.
+    answer:
+      Purged old Kerberos tickets and forced a sync to resolve the VPN access
+      issue.
+  - question: User unable to connect to the VPN due to repeated timeouts.
+    answer: Purged old tickets and obtained fresh TGT, allowing user to connect successfully.
+  - question: The VPN is down, causing repeated connectivity issues for the user.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+
+OTHER:
+  - question:
+      User experienced an infinite loop issue with SSO despite trying multiple
+      browsers and clearing cache.
+    answer:
+      Cleared the stale VPN session from the RADIUS server and reset the client
+      certificate.
+  - question:
+      The employee was unable to SSH into the production servers due to a connection
+      issue.
+    answer:
+      Removed the account from the deny list and added it to the staging-readwrite
+      group.
+  - question:
+      User experienced an infinite loop issue with SSO and a connection error
+      'EHOSTUNREACH'.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: Employee's team was promised SSH access but faced delays for five days.
+    answer: MFA was resynced and a new QR code was sent to the employee's email.
+  - question: User is experiencing a loop in SSO redirection across multiple browsers.
+    answer:
+      Purged old tickets and obtained fresh TGT, verifying all services accepted
+      new credentials.
+  - question: User is experiencing a redirect loop with SSO across multiple browsers.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the issue.
+  - question:
+      The user experienced a continuous redirect loop when attempting to log
+      in via SSO.
+    answer:
+      Removed the user from the deny list and added them to the staging-readwrite
+      group.
+  - question: User unable to access the staging database due to a connection issue.
+    answer:
+      Disconnected the stale RADIUS session and confirmed the client certificate
+      was valid.
+  - question: User is unable to SSH into production servers due to connection issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across services.
+  - question:
+      The employee needed access to the staging database but encountered issues
+      due to old Kerberos tickets.
+    answer: Purged old Kerberos tickets and forced a sync to resolve the access issue.
+  - question:
+      The SSO login process is stuck in a loop between the app and Microsoft
+      page.
+    answer:
+      Purged all tickets and obtained fresh TGT, confirming valid tickets for
+      SSO access.
+
+ACCOUNT PROVISIONING:
+  - question:
+      The employee did not have access to the staging database despite requesting
+      it a week ago.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question: The new DevOps lead is unable to deploy due to provisioning issues.
+    answer:
+      Purged old tickets, reset account lockout counter, and forced password sync
+      across all services.
+  - question: The new DevOps lead is unable to deploy due to slow provisioning.
+    answer:
+      Purged all tickets and obtained fresh TGT, verifying all integrated services
+      accepted new credentials.
+  - question:
+      The employee did not have access to the staging database despite requesting
+      it a week ago.
+    answer: Cleared the stale session from the RADIUS server and reset the client certificate.
+  - question:
+      The employee was promised SSH access but did not receive it for five days
+      despite follow-up emails.
+    answer:
+      Purged the old Kerberos tickets and forced a sync to ensure the new password
+      works.
+  - question: The new DevOps lead is unable to deploy due to provisioning delays.
+    answer: Purged all tickets and obtained fresh TGT, resolving the deployment issue.
+  - question:
+      The new DevOps lead is unable to deploy due to provisioning issues, blocking
+      the entire team.
+    answer:
+      Removed entry from pg_hba.conf, granted access to employee, and verified
+      connection success.
+  - question: The new DevOps lead is unable to deploy due to provisioning issues.
+    answer:
+      Corrected the server time, regenerated the TOTP seed, and sent a new QR
+      code to the user.

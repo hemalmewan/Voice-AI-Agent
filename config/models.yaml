@@ -1,0 +1,37 @@
+openrouter:
+  chat:
+    general: openai/gpt-4o-mini
+    strong: openai/gpt-4o
+    reasoning: openai/gpt-4.1
+
+  embedding:
+    general: openai/text-embedding-3-small
+    large: openai/text-embedding-3-large
+
+openai:
+  chat:
+    general: gpt-4o-mini
+    strong: gpt-4o
+    reasoning: gpt-4.1
+
+  embedding:
+    general: text-embedding-3-small
+    large: text-embedding-3-large
+
+anthropic:
+  chat:
+    general: claude-haiku-4-5-20251001
+    strong: claude-sonnet-4-6
+    reasoning: claude-opus-4-8
+
+google:
+  chat:
+    general: gemini-2.5-flash
+    strong: gemini-2.5-pro
+    reasoning: gemini-2.5-pro
+
+groq:
+  chat:
+    general: llama-3.1-8b-instant
+    strong: llama-3.3-70b-versatile
+    reasoning: llama-3.3-70b-versatile

@@ -1,0 +1,57 @@
+##======================
+## Model Providers
+##======================
+provider:
+  default: openrouter
+  tier: general
+  base_url: https://openrouter.ai/api/v1/
+
+##=====================
+## LLM Configurations
+##=====================
+llm:
+  temperature: 0.2
+  max_tokens: 2000
+  streaming: false
+
+##==========================
+## Embedding Configurations
+##==========================
+embedding:
+  tier: small
+  batch_size: 20
+  show_progress: True
+
+##==========================
+## Retrievel Configurations
+##==========================
+rag:
+  top_k: 4
+  similarity_threshold: 0.6
+
+##====================
+## CAG Configurations
+##====================
+cag:
+  collection_name: cag_cache
+  similarity_threshold: 0.75
+  cache_ttl: 86400
+  max_cache_size: 1000
+
+##===================
+## Observerbility
+##===================
+Observerbility:
+  enabled: True
+
+##====================
+## Qdrant Collection
+##====================
+qdrant:
+  collection_name: incident_metadata
+
+##=================
+## Folder Paths
+##=================
+data_dir: data/historical_transcripts
+transcript_dir: data/extract_transcript/distill_transcript.json
