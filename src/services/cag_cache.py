@@ -2,6 +2,7 @@
 ## Import Required Libraries
 ##==========================
 ##from openai.types.beta.realtime import conversation_item_input_audio_transcription_completed_event
+from pydantic.networks import AnyWebsocketUrl
 from typing import Dict,Any,Optional
 from loguru import logger
 import time
@@ -122,9 +123,12 @@ class CAGCache:
         similarity=hit.score
         payload=hit.payload or {}
 
+        logger.info("Cag Result {}=",response)
+
         ## TTL Filtering
         if self.cag_ttl > 0:
             created_ts=payload.get("time_store")
+            cag_answer=payload.get("answer","")
             now_ts=time.time()
 
             if not created_ts:
@@ -138,6 +142,20 @@ class CAGCache:
                         collection_name=self.cag_collection_name,
                         points_selector=[hit.id]
                     )
+
+                    logger.info(
+                        "Creating new cache index for incident category : '{}' -> incident : '{}'",
+                        incident_category,
+                        incident
+                    )
+
+                    self._add_cache(
+                        incident_category=incident_category,
+                        incident=incident,
+                        answer=cag_answer
+                        )
+
+
                 except Exception as exc:
                     logger.warning("Failed to delete expired CAG entry: {}",exc)
                 return None

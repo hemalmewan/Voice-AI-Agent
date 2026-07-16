@@ -28,8 +28,8 @@ class ResolutionAgent:
             if llm is not None 
             else _llm_access_provider(
                  provider='groq',
-                 model="llama-3.1-8b-instant",
-                 tier="general"
+                 model="llama-3.3-70b-versatile",
+                 tier="strong"
             )
         )._get_client()
 

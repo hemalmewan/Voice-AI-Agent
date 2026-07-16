@@ -511,6 +511,8 @@ class IncidentOrchestrator:
             context=state["investigator_report"]
         )
 
+        logger.info("Resolution Context {}=",resolution_context)
+
         if not resolution_context:
             logger.error(
                 "[Resolution] Empty response received."

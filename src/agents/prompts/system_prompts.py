@@ -339,6 +339,7 @@ _RESOLUTION_PROMPT="""
   5. Recommend escalation only if the available evidence is insufficient.
   6. Never invent technical details or procedures.
   7. Base every recommendation on the supplied investigation report.
+  8. Generate the final response, clealy explaning the resolution steps employee should follow.
 
   Keep the response concise, technically accurate, and easy to follow.
 

@@ -98,8 +98,8 @@ class DatabaseEvidence:
             return evidence
         else:
             logger.warning(
-            "No evidence found for incident_id={}",
-            inc_id
+            "No evidence found for incident={}",
+            incident
         )
         return []
 
