@@ -1,7 +1,6 @@
 ##==========================
 ## Import Required Libraies
 ##==========================
-from jsonschema import Draft201909Validator
 import json
 import time
 import asyncio
@@ -19,7 +18,16 @@ from src.memory.lt_memory import LongTermMemoryStore
 from src.agents.tools.db_evidence import DatabaseEvidence
 from src.agents.prompts.system_prompts import _INVESTIGATOR_INFO
 from src.infrastructure.llm.llm_providers import _llm_access_provider
+from src.mcp_servers.mcp_tool_registry import MCPToolRegistry
 
+_mcp_tool_registry: MCPToolRegistry | None = None
+
+def _get_mcp() -> MCPToolRegistry:
+    global _mcp_tool_registry
+    if _mcp_tool_registry is None:
+        _mcp_tool_registry=MCPToolRegistry()
+    
+    return _mcp_tool_registry
 
 
 ##======================================
@@ -77,10 +85,7 @@ class Investigator:
         incident:str,
         emp_id:str,
         session_id:str,
-        incident_category:str,
-        rag_service:Optional[RAGService]=None,
-        lt_memory:Optional[LongTermMemoryStore]=None,
-        db_evidence:Optional[DatabaseEvidence]=None
+        incident_category:str
         ):
 
         self.incident=incident
@@ -102,17 +107,21 @@ class Investigator:
         incident:Optional[str]=None
         ) -> Dict[str,Any]:
            
-        incindet = incident if incident is not None else self.incident
+        incident = incident if incident is not None else self.incident
         logger.info(
             "[Investigator] Searching Procedural Memory..."
         )
 
         start=time.perf_counter()
         try:
-            rag_result= await asyncio.to_thread(
-                self.rag_service._generate,
-                query=incindet
-            )
+            # rag_result= await _get_mcp().call(
+            #     tool_name="_get_incident_kb",
+            #     incident=incident      
+            # )
+
+            rag_result=self.rag_service._generate(
+                    query=incident
+                )
 
             latency=time.perf_counter() - start
 
@@ -140,7 +149,7 @@ class Investigator:
         emp_id:Optional[str]=None
         ) -> List[Dict[str,Any]]:
 
-        incindet = incident if incident is not None else self.incident
+        incident = incident if incident is not None else self.incident
         session_id=session_id if session_id is not None else self.session_id
         emp_id=emp_id if emp_id is not None else self.emp_id
 
@@ -151,12 +160,18 @@ class Investigator:
         start=time.perf_counter()
 
         try:
-            lt_memory_result=await asyncio.to_thread(
-                self.lt_memory._query,
-                query=incindet,
-                session_id=session_id,
-                emp_id=emp_id
-            )
+            # lt_memory_result=await _get_mcp().call(
+            #     tool_name="_get_lt",
+            #     incident=incident,
+            #     session_id=session_id,
+            #     emp_id=emp_id
+            # )
+
+            lt_memory_result=self.lt_memory._query(
+                    query=incident,
+                    session_id=session_id,
+                    emp_id=emp_id
+                )
 
             latency=time.perf_counter() - start
 
@@ -189,11 +204,17 @@ class Investigator:
         category=category if category is not None else self.incident_category
         try:
             start=time.perf_counter()
-            db_result=await asyncio.to_thread(
-                self.db_evidence._search_evidence,
-                incident=incident,
-                category=category
-            )
+            # db_result=await _get_mcp().call(
+            #     tool_name="_get_evidence",
+            #     incident=incident
+            # )
+
+            db_result=self.db_evidence._search_evidence(
+                    incident=incident,
+                    category=category
+                )
+        
+
             latency=time.perf_counter() - start
             logger.success(
                 "[Investigator] Database Investigation completed | records={} | {:.2f}s",
@@ -237,7 +258,7 @@ class Investigator:
                 db_task,
                 return_exceptions=True
             ),
-            timeout=40
+            timeout=30
         )
 
         if isinstance(rag_result,Exception):

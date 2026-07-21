@@ -167,8 +167,8 @@ class TriageAgent:
 def classify_incident(
     incident_description: str,
     provider:str="groq",
-    tier: str="general",
-    model_name: str = "llama-3.1-8b-instant"
+    tier: str="reasoning",
+    model_name: str = "llama-3.3-70b-versatile"
 ) -> IncidentClassification:
 
     try:

@@ -24,6 +24,16 @@ from src.memory.schemas import ConversationTurn,MemoryFact,SessionData
 from src.agents.investigator import InvestigatorExecution
 from src.agents.resolution import ResolutionAgent
 from src.memory.emp_sessions import EMPSession
+from src.mcp_servers.mcp_tool_registry import MCPToolRegistry
+
+_mcp_tool_registry: MCPToolRegistry | None = None
+
+def _get_mcp() -> MCPToolRegistry:
+    global _mcp_tool_registry
+    if _mcp_tool_registry is None:
+        _mcp_tool_registry=MCPToolRegistry()
+    
+    return _mcp_tool_registry
 
 ##=====================
 ## Global Variables
@@ -162,7 +172,7 @@ class IncidentOrchestrator:
         )
 
         try:
-            result= self.graph.invoke(
+            result=self.graph.invoke(
                 {
                     "incident":incident_description,
                     "employee_id":emp_id,
@@ -219,7 +229,13 @@ class IncidentOrchestrator:
             state["session_id"]
         )
         try:
-            st_session_history=self.st_store._recent(
+            # st_session_history=await _get_mcp().call(
+            #     tool_name="_get_st",
+            #     employee_id=state["employee_id"],
+            #     session_id=state["session_id"]
+            # )
+
+            st_session_history= self.st_store._recent(
                 employee_id=state["employee_id"],
                 session_id=state["session_id"]
             )
@@ -414,19 +430,31 @@ class IncidentOrchestrator:
     def _cag_retrievel(self,state:AgentState) -> Dict:
         logger.info("Searching CAG cache")
         try:
+            # cag_router_result=await _get_mcp().call(
+            #     tool_name="_cag_group",
+            #     incident=state["incident"]
+            # )
+
             cag_router_result=_get_cag_router()._group_incidents(
                 incident=state["incident"]
             )
+            
             cag_router_result=json.loads(cag_router_result) if isinstance(cag_router_result,str) else cag_router_result
             incident_type_1=cag_router_result.incident_type
 
             logger.info("Classified Type 1 incident {}=",incident_type_1)
 
-            cag_result=self.cag_cache._generate(
-            incident_category=incident_type_1,
-            incident=state["incident"]
-            )
+            # cag_result= await _get_mcp().call(
+            # tool_name="_cag_get",
+            # incident_category=incident_type_1,
+            # incident=state["incident"]
+            # )
 
+            cag_result=self.cag_cache._generate(
+                incident_category=incident_type_1,
+                incident=state["incident"]
+            )
+            cag_result=json.loads(cag_result) if isinstance(cag_result,str) else cag_result
             logger.info(
                 "CAG lookup completed | cache_hit={}",
                 cag_result.get("cache_hit")
@@ -578,6 +606,15 @@ class IncidentOrchestrator:
         )
 
         try:
+            #  await _get_mcp().call(
+            #     tool_name="_set_emp_session",
+            #     session_id=state["session_id"],
+            #     session_data=SessionData(
+            #         session_id=state["session_id"],
+            #         employee_id=state["employee_id"]
+            #     )
+            # )
+
             self.emp_session._add(
                 session_id=state["session_id"],
                 session_data=SessionData(
@@ -599,6 +636,23 @@ class IncidentOrchestrator:
         logger.info("Persisting short-term memory")
 
         try:
+            # await _get_mcp().call(
+            #     tool_name="_set_st",
+            #     session_id=state["session_id"],
+            #     emp_id=state["employee_id"],
+            #     conv_turn=ConversationTurn(
+            #         session_id=state["session_id"],
+            #         employee_id=state["employee_id"],
+            #         conversation_history=json.dumps([message_to_dict(m) for m in state["messages"]]),
+            #         incident_type=state["incident_type"],
+            #         type1_incident_category=state["type1_incident_category"],
+            #         clarification_rounds=state["clarification_rounds"],
+            #         cag_hit=state["cag_hit"],
+            #         status=state["status"],
+
+            #     )
+            # )
+
             self.st_store._add(
                 session_id=state["session_id"],
                 emp_id=state["employee_id"],
@@ -611,9 +665,8 @@ class IncidentOrchestrator:
                     clarification_rounds=state["clarification_rounds"],
                     cag_hit=state["cag_hit"],
                     status=state["status"],
-
-                )
             )
+        )
 
             logger.success(
                 "Session memory stored | session_id={} | emp_id={}",
@@ -634,6 +687,20 @@ class IncidentOrchestrator:
         logger.info("Updating long-term memory")
 
         try:
+            # await _get_mcp().call(
+            #     tool_name="_set_lt",
+            #     emp_id=state["employee_id"],
+            #     session_id=state["session_id"],
+            #     facts=[MemoryFact(
+            #         incident=state["incident"],
+            #         incident_type=state["incident_type"],
+            #         cag_hit=state["cag_hit"],
+            #         root_cause=state["root_cause"],
+            #         resolution=state["final_answer"],
+            #         status=state["status"]
+            #     )
+            #     ]
+            # )
 
             self.lt_store._upsert(
                 emp_id=state["employee_id"],

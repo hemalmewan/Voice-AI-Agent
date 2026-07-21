@@ -11,7 +11,7 @@ from typing import Dict,List,Any
 ## User Define Python Modules
 ##============================
 from src.agents.tools.db_evidence import DatabaseEvidence
-from src.memory.emp_sessionS import EMPSession
+from src.memory.emp_sessions import EMPSession
 from src.memory.schemas import SessionData
 
 _SRC=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

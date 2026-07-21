@@ -82,7 +82,7 @@ _CLASSIFY_INCIDENT="""
 
    Incident Types:
 
-   TYPE 1 -> Access and Identity
+   1. access_identity
    Description:
    Authentication, authorization, account access, password, MFA, VPN access, user identity, permissions.
 
@@ -94,7 +94,7 @@ _CLASSIFY_INCIDENT="""
     - Access denied to application
     - Missing user permissions
    
-   TYPE 2 -> Asset Provisioning
+   2. asset_provisioning
    Description:
    Requests for hardware,software,licenses,device setup,access provisioning,onboarding resources.
 
@@ -106,7 +106,7 @@ _CLASSIFY_INCIDENT="""
     - Device replacement
     - Access provisioning request
 
-   TYPE 3 -> Service Degradation
+   3. service_degradation
    Description:
    A service is available but performing poorly,partially failing, or experiencing intermittent issues.
 
@@ -118,7 +118,7 @@ _CLASSIFY_INCIDENT="""
     - Database response time degradation
     - Website loading slowly
    
-   TYPE 4 -> Critical Outages
+   4. critical_outage
    Description:
    Complete service outage,business-critical disruption,widespread impact,or production-down incidents.
 

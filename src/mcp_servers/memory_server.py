@@ -108,9 +108,9 @@ def _get_lt(emp_id:str,session_id:str,incident:str) -> List[Dict[str,Any]]:
             incident
         )
         retrive_lt=_get_lt_memory()._query(
-            emp_id,
-            session_id,
-            incident
+            emp_id=emp_id,
+            session_id=session_id,
+            query=incident
         )
         logger.info(
             "Retrieved {} long  conversation records for Employee: {} | Session: {} | Incident: {}",
@@ -160,4 +160,12 @@ def _set_lt(emp_id:str,session_id:str,lt_turn:Iterable[MemoryFact]):
     
 
 
-    
+##===============
+## Entry Point
+##===============
+if __name__=="__main__":
+    try:
+        logger.info("Starting the Memory MCP Server...")
+        mcp.run()
+    except Exception as exc:
+        logger.exception(exc)  

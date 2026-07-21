@@ -64,7 +64,15 @@ def _get_incident_kb(incident:str) -> Dict[str,Any]:
             }
     
 
-
+##=====================
+## Entry Point
+##=====================
+if __name__=="__main__":
+    try:
+        logger.info("Starting the Procedural Memory MCP Server....")
+        mcp.run()
+    except Exception as exc:
+        logger.exception(exc)
 
 
 

@@ -76,7 +76,7 @@ def _cag_get(incident_category:str,incident:str) -> Dict[str,Any]:
         return{
             "answer":cag_knowledge.get("answer"),
             "status":"success",
-            "hit":True,
+            "cache_hit":True,
             "category":cag_knowledge.get("problem_category"),
             "score":float(cag_knowledge.get("score",0.0)),
             "ts":float(cag_knowledge.get("ts",0.0))
@@ -170,7 +170,15 @@ def _cag_clear() -> str:
         return "Failed to clear CAG entries from the CAG cache: {}".format(exc)
     
 
-
+##==============
+## Entry Point
+##==============
+if __name__=="__main__":
+    try:
+        logger.info("Starting the CAG Cache MCP Server...")
+        mcp.run()
+    except Exception as exc:
+        logger.exception(exc)
 
 
         
